@@ -1,0 +1,302 @@
+import java.nio.file.*;
+import java.io.IOException;
+import java.util.*;
+
+public class hospital {
+
+    private static final String DOCTOR_FILE = "doctors.txt";
+    private static final String PATIENT_FILE = "patients.txt";
+    private static final String BOOKING_FILE = "bookings.txt";
+
+    private static final Scanner scanner = new Scanner(System.in);
+
+    public static void main(String[] args) {
+
+        while (true) {
+            System.out.println("\n==== HOSPITAL MANAGEMENT SYSTEM ====");
+            System.out.println("1. Add Doctor");
+            System.out.println("2. View Doctors");
+            System.out.println("3. Add Patient");
+            System.out.println("4. View Patients");
+            System.out.println("5. Book Appointment");
+            System.out.println("6. Check Booking Status");
+            System.out.println("7. Delete Doctor");
+            System.out.println("8. Delete Patient");
+            System.out.println("9. Search Doctor");
+            System.out.println("10. Search Patient");
+            System.out.println("11. Exit");
+            System.out.print("Choose option: ");
+
+            int choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+                case 1: addDoctor(); break;
+                case 2: viewDoctors(); break;
+                case 3: addPatient(); break;
+                case 4: viewPatients(); break;
+                case 5: bookAppointment(); break;
+                case 6: checkBooking(); break;
+                case 7: deleteDoctor(); break;
+                case 8: deletePatient(); break;
+                case 9: searchDoctor(); break;
+                case 10: searchPatient(); break;
+                case 11:
+                    System.out.println("Exiting...");
+                    return;
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        }
+    }
+
+    
+
+    private static void addDoctor() {
+        try {
+            System.out.print("Enter Doctor Name: ");
+            String name = scanner.nextLine();
+
+            System.out.print("Enter Department: ");
+            String dept = scanner.nextLine();
+
+            String record = name + "," + dept;
+
+            Files.write(Paths.get(DOCTOR_FILE),
+                    (record + "\n").getBytes(),
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.APPEND);
+
+            System.out.println("Doctor added!");
+
+        } catch (IOException e) {
+            System.out.println("Error.");
+        }
+    }
+
+    private static void viewDoctors() {
+        try {
+            List<String> lines = Files.readAllLines(Paths.get(DOCTOR_FILE));
+
+            System.out.println("\n--- Doctors ---");
+            for (String line : lines) {
+                String[] d = line.split(",");
+                System.out.println("Name: " + d[0] + " | Dept: " + d[1]);
+            }
+
+        } catch (IOException e) {
+            System.out.println("No doctor data.");
+        }
+    }
+
+    private static void deleteDoctor() {
+        try {
+            System.out.print("Enter Doctor Name to delete: ");
+            String name = scanner.nextLine();
+
+            List<String> lines = Files.readAllLines(Paths.get(DOCTOR_FILE));
+            List<String> updated = new ArrayList<>();
+
+            boolean found = false;
+
+            for (String line : lines) {
+                String[] d = line.split(",");
+                if (!d[0].equalsIgnoreCase(name)) {
+                    updated.add(line);
+                } else {
+                    found = true;
+                }
+            }
+
+            Files.write(Paths.get(DOCTOR_FILE), updated);
+
+            if (found)
+                System.out.println("Doctor deleted!");
+            else
+                System.out.println("Doctor not found!");
+
+        } catch (IOException e) {
+            System.out.println("Error deleting doctor.");
+        }
+    }
+
+    private static void searchDoctor() {
+        try {
+            System.out.print("Enter Doctor Name to search: ");
+            String name = scanner.nextLine();
+
+            List<String> lines = Files.readAllLines(Paths.get(DOCTOR_FILE));
+            boolean found = false;
+
+            for (String line : lines) {
+                String[] d = line.split(",");
+                if (d[0].equalsIgnoreCase(name)) {
+                    System.out.println("Doctor Found:");
+                    System.out.println("Name: " + d[0] + " | Dept: " + d[1]);
+                    found = true;
+                }
+            }
+
+            if (!found) {
+                System.out.println("Doctor not found.");
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error.");
+        }
+    }
+
+    
+    private static void addPatient() {
+        try {
+            System.out.print("Enter Patient Name: ");
+            String name = scanner.nextLine();
+
+            System.out.print("Enter Age: ");
+            String age = scanner.nextLine();
+
+            String record = name + "," + age;
+
+            Files.write(Paths.get(PATIENT_FILE),
+                    (record + "\n").getBytes(),
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.APPEND);
+
+            System.out.println("Patient added!");
+
+        } catch (IOException e) {
+            System.out.println("Error.");
+        }
+    }
+
+    private static void viewPatients() {
+        try {
+            List<String> lines = Files.readAllLines(Paths.get(PATIENT_FILE));
+
+            System.out.println("\n--- Patients ---");
+            for (String line : lines) {
+                String[] p = line.split(",");
+                System.out.println("Name: " + p[0] + " | Age: " + p[1]);
+            }
+
+        } catch (IOException e) {
+            System.out.println("No patient data.");
+        }
+    }
+
+    private static void deletePatient() {
+        try {
+            System.out.print("Enter Patient Name to delete: ");
+            String name = scanner.nextLine();
+
+            List<String> lines = Files.readAllLines(Paths.get(PATIENT_FILE));
+            List<String> updated = new ArrayList<>();
+
+            boolean found = false;
+
+            for (String line : lines) {
+                String[] p = line.split(",");
+                if (!p[0].equalsIgnoreCase(name)) {
+                    updated.add(line);
+                } else {
+                    found = true;
+                }
+            }
+
+            Files.write(Paths.get(PATIENT_FILE), updated);
+
+            if (found)
+                System.out.println("Patient deleted!");
+            else
+                System.out.println("Patient not found!");
+
+        } catch (IOException e) {
+            System.out.println("Error deleting patient.");
+        }
+    }
+
+    private static void searchPatient() {
+        try {
+            System.out.print("Enter Patient Name to search: ");
+            String name = scanner.nextLine();
+
+            List<String> lines = Files.readAllLines(Paths.get(PATIENT_FILE));
+            boolean found = false;
+
+            for (String line : lines) {
+                String[] p = line.split(",");
+                if (p[0].equalsIgnoreCase(name)) {
+                    System.out.println("Patient Found:");
+                    System.out.println("Name: " + p[0] + " | Age: " + p[1]);
+                    found = true;
+                }
+            }
+
+            if (!found) {
+                System.out.println("Patient not found.");
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error.");
+        }
+    }
+
+    
+    private static void bookAppointment() {
+        try {
+            System.out.print("Enter Patient Name: ");
+            String patient = scanner.nextLine();
+
+            System.out.print("Enter Doctor Name: ");
+            String doctor = scanner.nextLine();
+
+            System.out.print("Enter Date: ");
+            String date = scanner.nextLine();
+
+            String status = "CONFIRMED";
+
+            String record = patient + "," + doctor + "," + date + "," + status;
+
+            Files.write(Paths.get(BOOKING_FILE),
+                    (record + "\n").getBytes(),
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.APPEND);
+
+            System.out.println("Appointment booked and CONFIRMED!");
+
+        } catch (IOException e) {
+            System.out.println("Error booking.");
+        }
+    }
+
+    private static void checkBooking() {
+        try {
+            System.out.print("Enter Patient Name: ");
+            String name = scanner.nextLine();
+
+            List<String> lines = Files.readAllLines(Paths.get(BOOKING_FILE));
+
+            boolean found = false;
+
+            for (String line : lines) {
+                String[] b = line.split(",");
+
+                if (b[0].equalsIgnoreCase(name)) {
+                    System.out.println("\nBooking Found:");
+                    System.out.println("Patient: " + b[0]);
+                    System.out.println("Doctor: " + b[1]);
+                    System.out.println("Date: " + b[2]);
+                    System.out.println("Status: " + b[3]);
+                    found = true;
+                }
+            }
+
+            if (!found) {
+                System.out.println("No booking found.");
+            }
+
+        } catch (IOException e) {
+            System.out.println("Error.");
+        }
+    }
+}
